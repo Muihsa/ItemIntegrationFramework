@@ -30,6 +30,9 @@ Optional/default rule files:
   Card_ReloadSpeed.json
   Card_ReloadTimeEmpty.json
   Card_ReloadTimeReserve.json
+  Card_MaxRange.json
+  Card_MinRange.json
+  Card_OutOfRangeDamageMult.json
 
 Rule loading:
   ItemIntegrationFramework loads .json and .jsonc rule files only from:
@@ -63,7 +66,17 @@ WeaponStat data source IDs:
   AimModelRecoilMinDegPerShot, AimModelRecoilArcDeg, AimModelRecoilArcRotateDeg,
   AimModelMaxConeDegrees, AimModelMinConeDegrees,
   AimModelConeIronSightsMultiplier,
-  SightedTransitionSeconds, ZoomDataFOVMult, ReloadSpeed, CritCharge, CritDamage.
+  SightedTransitionSeconds, ZoomDataFOVMult, ReloadSpeed, CritCharge, CritDamage,
+  MinRange, MaxRange, OutOfRangeDamageMult.
+
+Weapon range stats (MinRange, MaxRange, OutOfRangeDamageMult):
+  "Type": "WeaponStat" reads TESObjectWEAP::InstanceData fields minRange,
+  maxRange and outOfRangeDamageMult (OMOD changes are included). The range
+  values are raw world units, unlike the vanilla Range card which shows
+  maxRange converted to feet (0.0468 x maxRange x kModGunRangeMult).
+  Bundled cards: Card_MaxRange.json, Card_MinRange.json and
+  Card_OutOfRangeDamageMult.json (renders the multiplier as a percentage,
+  e.g. 0.7 -> 70%).
 
 Weapon reload time (WeaponReloadTime):
   Reads the total duration of the first-person reload clip and converts it with

@@ -1,0 +1,35 @@
+{
+    "DataRules": [
+        {
+            "ConditionIDs": [
+                "Weapon"
+            ],
+            "ConditionType": "FormType",
+            "Result": {
+                "DataSource": {
+                    "ID": "OutOfRangeDamageMult",
+                    "Multiplier": 100,
+                    "Suffix": "%",
+                    "Type": "WeaponStat",
+                    "roundDigits": 1
+                },
+                "state": "normal"
+            }
+        }
+    ],
+    "global": {
+        "anchorMode": "after",
+        "anchorTarget": "Stats_MinRange",
+        "content": {
+            "hasBackground": false,
+            "title": {
+                "highlight": false,
+                "text": "$IIF_OutOfRangeDamageMult"
+            }
+        },
+        "displayType": 0,
+        "hasBackground": false,
+        "id": "Stats_OutOfRangeDamageMult",
+        "priority": 55
+    }
+}

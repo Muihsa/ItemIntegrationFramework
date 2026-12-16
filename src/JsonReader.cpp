@@ -1045,6 +1045,15 @@ namespace IIF::JsonReader {
                                     if (ds.ID == "Reach") {
                                         return FinishWeaponStat(weapData->reach);
                                     }
+                                    if (ds.ID == "MinRange") {
+                                        return FinishWeaponStat(weapData->minRange);
+                                    }
+                                    if (ds.ID == "MaxRange") {
+                                        return FinishWeaponStat(weapData->maxRange);
+                                    }
+                                    if (ds.ID == "OutOfRangeDamageMult") {
+                                        return FinishWeaponStat(weapData->outOfRangeDamageMult);
+                                    }
                                     if (ds.ID == "SecondaryDamage") {
                                         return FinishWeaponStat(weapData->secondaryDamage);
                                     }
